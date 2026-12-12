@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Greenstone · Cleaning, Gardening, Landscaping &amp; Pest Control · Gaborone</title>
+<meta name="description" content="Commercial cleaning, gardening and landscaping, pest control, clinical waste and waste management for homes and businesses in Gaborone, Botswana. Since 2016.">
+<meta name="theme-color" content="#f4f3ee">
+<meta name="robots" content="noindex, nofollow"><!-- concept demo: remove at launch -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23121411'/%3E%3Cpath d='M10.5 18A5.5 5.5 0 0 1 9.5 7.1c4.4-.9 5.6-1.3 7.2-3.2.8 1.6 1.5 3.3 1.5 6.3 0 4.3-3.7 7.8-7.7 7.8Z' fill='%2396d035'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f3ee; --white:#fffffd; --ink:#121411; --ink-2:#3d423b; --muted:#646b62;
+  --rule:#121411; --hair:rgba(18,20,17,.14);
+  --lime:#96d035; --lime-ink:#2f5a12; --green:#1d3b24;
+  --pad:clamp(16px,3.2vw,40px);
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font:16px/1.55 Archivo,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-stretch:100%;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+::selection{background:var(--lime);color:var(--ink)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1320px,100% - var(--pad)*2);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.display{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
+.hl{background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 92%,transparent 92%);padding:0 .06em}
+
+/* buttons: square, solid */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 22px;font-weight:700;font-size:.95rem;border:1.5px solid var(--ink);transition:background .2s var(--ease),color .2s var(--ease),transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-out{background:transparent}
+@media (hover:hover) and (pointer:fine){
+  .btn-ink:hover{background:var(--green)}
+  .btn-lime:hover{background:var(--ink);color:var(--lime)}
+  .btn-out:hover{background:var(--ink);color:var(--paper)}
+  .btn:hover svg{transform:translateX(4px)}
+}
+
+/* utility bar + header */
+.util{background:var(--ink);color:#d9dcd4;font-size:.84rem}
+.util .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+.util a{color:#fff}
+.util a:hover{color:var(--lime)}
+.util .r{display:flex;gap:22px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(244,243,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1.5px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .sq{width:40px;height:40px;background:var(--ink);color:var(--lime);display:grid;place-items:center}
+.logo .sq svg{width:22px;height:22px;stroke-width:2}
+.logo b{display:block;font-stretch:115%;font-weight:800;font-size:1.15rem;letter-spacing:.06em;line-height:1}
+.logo small{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+nav.main{display:flex;gap:2px}
+nav.main a{padding:10px 14px;font-weight:600;font-size:.94rem;position:relative}
+nav.main a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+@media (hover:hover){nav.main a:hover::after{transform:scaleX(1)}}
+.menu-btn{display:none;width:48px;height:48px;border:1.5px solid var(--ink);align-items:center;justify-content:center}
+.drawer{display:none;border-top:1.5px solid var(--rule);background:var(--paper)}
+.drawer a{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);border-bottom:1px solid var(--hair);font-weight:800;font-size:1.3rem;font-stretch:80%;text-transform:uppercase}
+.drawer.open{display:block}
+
+/* hero */
+.hero-grid{display:grid;grid-template-columns:1.45fr 1fr;border-left:1.5px solid var(--rule);border-right:1.5px solid var(--rule)}
+.hero-copy{padding:clamp(32px,5vw,72px) clamp(20px,4vw,56px) clamp(32px,4vw,56px);border-right:1.5px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.hero h1{font-size:clamp(3.4rem,8.6vw,8.8rem);margin-top:20px}
+.hero .lede{font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--ink-2);max-width:540px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--muted)}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.hero-meta svg{width:16px;height:16px;color:var(--lime-ink)}
+
+.picker{background:var(--white);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column}
+.picker h2{font-size:clamp(1.8rem,2.6vw,2.4rem)}
+.picker p.s{color:var(--muted);margin:8px 0 20px;font-size:.95rem}
+.opt{position:relative;display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:15px 4px;border-top:1px solid var(--hair);cursor:pointer;transition:background .15s}
+.opt:last-of-type{border-bottom:1px solid var(--hair)}
+@media (hover:hover){.opt:hover{background:#f1f5e8}}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.box{width:24px;height:24px;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .15s}
+.box svg{width:16px;height:16px;stroke-width:3;opacity:0;transform:scale(.6);transition:.2s var(--ease)}
+.opt input:checked~.box{background:var(--lime)}
+.opt input:checked~.box svg{opacity:1;transform:none}
+.opt input:focus-visible~.box{outline:3px solid var(--lime);outline-offset:2px}
+.opt b{font-weight:700;font-size:1.02rem}
+.opt small{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
+.opt .num{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.picker .go{margin-top:22px;width:100%}
+.picker .hint{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:center;min-height:1.3em}
+
+/* photo strip */
+.strip{display:grid;grid-template-columns:1.6fr 1fr 1fr;border-left:1.5px solid var(--rule);border-right:1.5px solid var(--rule);border-top:1.5px solid var(--rule)}
+.strip figure{position:relative;border-right:1.5px solid var(--rule);height:clamp(220px,25vw,340px);overflow:hidden;background:var(--green)}
+.strip figure:last-child{border-right:0}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+@media (hover:hover){.strip figure:hover img{transform:scale(1.04)}}
+.strip figcaption{position:absolute;left:0;bottom:0;background:var(--paper);padding:8px 12px;border-top:1.5px solid var(--rule);border-right:1.5px solid var(--rule)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-left:1.5px solid var(--rule);border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule)}
+.fact{padding:28px clamp(16px,2.4vw,32px);border-right:1.5px solid var(--rule)}
+.fact b{display:block;font-stretch:72%;font-weight:800;font-size:clamp(2.4rem,4.4vw,4rem);line-height:.95;text-transform:uppercase}
+.fact span{display:block;margin-top:8px;color:var(--muted);font-size:.92rem}
+
+/* section heads */
+section{padding:clamp(72px,10vw,128px) 0}
+.sh{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;margin-bottom:clamp(36px,5vw,64px)}
+.sh .mono{padding-top:10px;color:var(--muted)}
+.sh h2{font-size:clamp(2.6rem,6.4vw,6rem)}
+.sh p{grid-column:2;color:var(--ink-2);max-width:620px;font-size:1.08rem}
+
+/* services accordion */
+.acc{border-top:1.5px solid var(--rule)}
+.acc details{border-bottom:1.5px solid var(--rule)}
+.acc summary{list-style:none;display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:center;padding:clamp(18px,2.4vw,28px) 0;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .mono{color:var(--muted)}
+.acc summary h3{font-stretch:72%;font-weight:800;text-transform:uppercase;font-size:clamp(1.9rem,4.4vw,3.6rem);line-height:.95;transition:color .2s}
+.acc summary .pm{width:52px;height:52px;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .2s}
+.acc summary .pm svg{transition:transform .35s var(--ease)}
+.acc details[open] summary .pm{background:var(--lime)}
+.acc details[open] summary .pm svg{transform:rotate(45deg)}
+@media (hover:hover){.acc summary:hover h3{color:var(--lime-ink)}}
+.acc .body{display:grid;grid-template-columns:200px 1.1fr 1fr;gap:24px;padding:0 0 clamp(24px,3vw,40px)}
+.acc .body .copy{max-width:520px}
+.acc .body p{color:var(--ink-2);font-size:1.05rem}
+.list{list-style:none;margin:20px 0 24px;columns:2;column-gap:28px}
+.list li{break-inside:avoid;display:flex;gap:10px;padding:7px 0;font-weight:500}
+.list li::before{content:"";flex:none;width:8px;height:8px;margin-top:.55em;background:var(--lime);outline:1.5px solid var(--ink)}
+.acc .pic{border:1.5px solid var(--rule);aspect-ratio:4/3;overflow:hidden;background:var(--green);color:var(--lime);display:grid;place-items:center}
+.acc .pic img{width:100%;height:100%;object-fit:cover}
+.acc .pic svg{width:34%;height:34%;stroke-width:1}
+.acc details[open] .body{animation:open .45s var(--ease)}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+
+/* sectors grid */
+.cells{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--rule);border-left:1.5px solid var(--rule)}
+.cell{border-right:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);padding:clamp(22px,2.6vw,34px);min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:var(--paper);transition:background .2s}
+.cell svg{width:34px;height:34px;stroke-width:1.5}
+.cell h3{font-stretch:85%;font-weight:800;font-size:1.5rem;text-transform:uppercase;line-height:1}
+.cell p{color:var(--muted);font-size:.95rem;margin-top:6px}
+@media (hover:hover){.cell:hover{background:var(--lime)}.cell:hover p{color:var(--ink)}}
+
+/* clients */
+.clients{padding-top:0}
+.cl{display:grid;grid-template-columns:200px repeat(4,1fr);border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule)}
+.cl>*{padding:26px 18px 26px 0;display:flex;align-items:center}
+.cl span:not(.mono){font-stretch:90%;font-weight:700;font-size:clamp(1.1rem,1.8vw,1.45rem);border-left:1px solid var(--hair);padding-left:20px}
+.cl .mono{color:var(--muted)}
+
+/* process */
+.process{background:var(--white);border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;border-top:1.5px dashed var(--ink)}
+.step{position:relative;padding-right:32px}
+.step .dot{width:56px;height:56px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-family:var(--mono);font-weight:500;position:relative}
+.step:nth-child(2) .dot{background:var(--lime);color:var(--ink);outline:1.5px solid var(--ink)}
+.step h3{margin-top:28px;font-stretch:80%;font-weight:800;font-size:1.8rem;text-transform:uppercase;line-height:1}
+.step p{color:var(--ink-2);margin-top:12px;max-width:340px}
+
+/* green band */
+.band{border-bottom:1.5px solid var(--rule);height:clamp(140px,18vw,240px);overflow:hidden;background:var(--green)}
+.band img{width:100%;height:100%;object-fit:cover}
+.eco{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.eco ol{list-style:none;border-top:1.5px solid var(--rule)}
+.eco li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--hair)}
+.eco li .mono{padding-top:4px;color:var(--muted)}
+.eco li b{font-size:1.15rem}
+.eco li p{color:var(--ink-2);font-size:.97rem;margin-top:2px}
+.eco .pull{font-stretch:80%;font-weight:700;font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.05;text-transform:uppercase}
+.eco .pull+p{color:var(--ink-2);margin-top:20px;max-width:460px}
+.eco figure{margin-top:32px;border:1.5px solid var(--rule);aspect-ratio:5/4;overflow:hidden;max-width:460px}
+.eco figure img{width:100%;height:100%;object-fit:cover}
+
+/* quote builder */
+.quote{background:var(--green);color:#eef3e6}
+.quote .sh .mono{color:var(--lime)}
+.quote .sh p{color:#c9d4c0}
+.qbox{display:grid;grid-template-columns:320px 1fr;border:1.5px solid #eef3e6;background:var(--paper);color:var(--ink)}
+.qside{border-right:1.5px solid var(--rule);padding:28px;display:flex;flex-direction:column;gap:6px;background:var(--white)}
+.qside .st{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;padding:12px 0;color:var(--muted);font-weight:600}
+.qside .st i{width:36px;height:36px;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:.8rem}
+.qside .st.on{color:var(--ink)}
+.qside .st.on i{background:var(--lime);border-color:var(--ink)}
+.qside .st.ok{color:var(--ink)}
+.qside .st.ok i{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.qside .contact{margin-top:auto;padding-top:24px;border-top:1px solid var(--hair);font-size:.92rem;color:var(--ink-2)}
+.qside .contact a{font-weight:700;color:var(--ink);border-bottom:2px solid var(--lime)}
+.qmain{padding:clamp(24px,3.4vw,44px);min-width:0}
+.bar{height:6px;background:var(--hair);margin-bottom:28px}
+.bar i{display:block;height:100%;width:33.3%;background:var(--lime);border-right:1.5px solid var(--ink);transition:width .45s var(--ease)}
+.pane{display:none}
+.pane.on{display:block;animation:open .4s var(--ease)}
+.pane h3{font-stretch:80%;font-weight:800;font-size:clamp(1.8rem,3vw,2.5rem);text-transform:uppercase;line-height:1}
+.pane .s{color:var(--muted);margin:8px 0 22px}
+.pane:focus{outline:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.tiles label{position:relative;cursor:pointer}
+.tiles input{position:absolute;opacity:0;pointer-events:none}
+.tiles span{display:flex;flex-direction:column;gap:14px;min-height:96px;padding:14px;border:1.5px solid var(--ink);background:var(--white);font-weight:700;transition:background .15s}
+.tiles span svg{width:24px;height:24px}
+.tiles input:checked+span{background:var(--lime)}
+.tiles input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
+@media (hover:hover){.tiles label:hover span{background:#eef6df}.tiles input:checked+span{background:var(--lime)}}
+.seg2{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);width:max-content;max-width:100%;background:var(--white)}
+.seg2 label{position:relative;cursor:pointer}
+.seg2 input{position:absolute;opacity:0;pointer-events:none}
+.seg2 span{display:block;padding:12px 18px;font-weight:600;border-right:1px solid var(--hair)}
+.seg2 input:checked+span{background:var(--ink);color:var(--lime)}
+.seg2 input:focus-visible+span{outline:3px solid var(--lime);outline-offset:-3px}
+.fl{display:grid;gap:7px;margin-bottom:18px}
+.fl>label,.fl>.lb{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.fl input,.fl textarea{font:inherit;width:100%;padding:14px;border:1.5px solid var(--ink);background:var(--white);color:var(--ink);border-radius:0;appearance:none;-webkit-appearance:none}
+.fl textarea{min-height:96px;resize:vertical}
+.fl input:focus,.fl textarea:focus{outline:0;box-shadow:4px 4px 0 var(--lime)}
+.fl input:user-invalid{border-color:#a3241b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{color:#a3241b;font-size:.86rem;min-height:1.3em;margin-top:8px}
+.nav-q{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sum{border:1.5px solid var(--ink);background:var(--white);margin:20px 0}
+.sum div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:10px 14px;border-bottom:1px solid var(--hair)}
+.sum div:last-child{border-bottom:0}
+.sum dt{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.note{font-size:.84rem;background:#eef6df;border-left:4px solid var(--lime);padding:10px 12px;margin-top:12px}
+
+/* contact */
+.ct{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;border-top:1.5px solid var(--rule);border-left:1.5px solid var(--rule)}
+.ct>*{border-right:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule)}
+.ct a.c{padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:200px;transition:background .2s}
+.ct a.c .mono{color:var(--muted);display:block;margin-bottom:6px}
+.ct a.c b{font-stretch:85%;font-weight:800;font-size:clamp(1.3rem,1.9vw,1.7rem);line-height:1.1;word-break:break-word}
+.ct a.c svg{width:26px;height:26px}
+@media (hover:hover){.ct a.c:hover{background:var(--lime)}.ct a.c:hover .mono{color:var(--ink)}}
+.ct .map{min-height:200px;background:#dfe3d8}
+.ct .map iframe{width:100%;height:100%;min-height:200px;border:0;display:block;filter:grayscale(1) contrast(1.05)}
+.addr{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:22px 0;border-bottom:1.5px solid var(--rule)}
+
+footer{padding:clamp(48px,7vw,88px) 0 32px}
+.big-word{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(4rem,19vw,17rem);line-height:.8;letter-spacing:-.02em;color:var(--ink)}
+.big-word span{color:var(--lime);-webkit-text-stroke:2px var(--ink)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:18px;border-top:1.5px solid var(--rule);color:var(--muted);font-size:.88rem}
+.foot nav{display:flex;gap:18px}
+.foot a:hover{color:var(--ink)}
+
+.mbar{display:none}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1060px){
+  nav.main,header.top .wrap>.btn{display:none}
+  .menu-btn{display:flex}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{border-right:0;border-bottom:1.5px solid var(--rule)}
+  .sh{grid-template-columns:1fr;gap:10px}
+  .sh p{grid-column:1}
+  .acc summary{grid-template-columns:40px 1fr auto;gap:14px}
+  .acc .body{grid-template-columns:1fr}
+  .acc .body>.mono{display:none}
+  .cells{grid-template-columns:1fr 1fr}
+  .cl{grid-template-columns:1fr 1fr}
+  .cl .mono{grid-column:1/-1;padding-bottom:0}
+  .cl span:not(.mono){border-left:0;padding-left:0}
+  .eco{grid-template-columns:1fr}
+  .qbox{grid-template-columns:1fr}
+  .qside{border-right:0;border-bottom:1.5px solid var(--rule);flex-direction:row;flex-wrap:wrap;gap:4px 18px;padding:16px 20px}
+  .qside .st{grid-template-columns:30px auto;gap:8px;padding:4px 0}
+  .qside .st i{width:30px;height:30px}
+  .qside .contact{display:none}
+  .ct{grid-template-columns:1fr 1fr}
+  .ct .map{grid-column:1/-1;min-height:280px}
+}
+@media (max-width:700px){
+  .util .l{display:none}
+  .util .wrap{justify-content:center}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip figure{height:170px}
+  .strip figure:first-child{grid-column:1/-1;border-right:0;border-bottom:1.5px solid var(--rule);height:220px}
+  .strip figcaption{font-size:.68rem;padding:6px 9px}
+  .hero h1{font-size:15.5vw}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tiles span{min-height:84px}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact:nth-child(-n+2){border-bottom:1.5px solid var(--rule)}
+  .list{columns:1}
+  .acc summary .pm{width:44px;height:44px}
+  .cells{grid-template-columns:1fr}
+  .cell{min-height:0;flex-direction:row;align-items:flex-start;justify-content:flex-start}
+  .steps{grid-template-columns:1fr;gap:36px}
+  .steps::before{left:27px;right:auto;top:0;bottom:0;border-top:0;border-left:1.5px dashed var(--ink)}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:0 18px;padding:0}
+  .step h3{margin-top:4px}
+  .step p{grid-column:2}
+  .g2{grid-template-columns:1fr;gap:0}
+  .seg2{width:100%}
+  .seg2 label{flex:1 1 50%}
+  .seg2 span{text-align:center;border-bottom:1px solid var(--hair)}
+  .ct{grid-template-columns:1fr}
+  .ct a.c{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:60;border-top:1.5px solid var(--ink);background:var(--paper);padding-bottom:env(safe-area-inset-bottom);transform:translateY(110%);transition:transform .35s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:58px;font-weight:700;border-right:1.5px solid var(--ink)}
+  .mbar a:last-child{border-right:0;background:var(--lime)}
+  .mbar svg{width:18px;height:18px}
+  footer{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0Z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="m8 2 1.88 1.88M14.12 3.88 16 2M9 7.13v-1a3 3 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6M12 20v-9M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4"/></symbol>
+  <symbol id="i-med" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-.9 1.8 1.8 0 0 1 0-1.8l4-6.8M11 19h8.2a1.8 1.8 0 0 0 1.6-.9 1.8 1.8 0 0 0 0-1.8l-1.2-2.1M14 16l-3 3 3 3M8.3 13.6 7.2 9.5 3.1 10.6M9.3 5.8l1.1-1.9A1.8 1.8 0 0 1 12 3a1.8 1.8 0 0 1 1.5.9l3.9 6.8M13.4 9.6l4.1 1.1 1.1-4.1"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.5L4.5 19A2 2 0 0 0 6.2 22h11.6a2 2 0 0 0 1.7-3L14 9.5V2M8.5 2h7M7 16h10"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 22v-6M8 16h8a4 4 0 0 0 1.5-7.7A5.5 5.5 0 0 0 6.5 8.3 4 4 0 0 0 8 16Z"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h4l2 16Z"/><path d="M2 20h20"/></symbol>
+</svg>
+
+<div class="util"><div class="wrap">
+  <span class="l"><svg class="i" style="width:14px;height:14px;vertical-align:-2px;color:var(--lime)"><use href="#i-pin"/></svg> Plot 63, Unit A1, Commerce Park, Gaborone</span>
+  <span class="r"><a href="tel:+2673117625">Office 311 7625</a><a href="https://wa.me/26772544371" target="_blank" rel="noopener">WhatsApp 72 544 371</a></span>
+</div></div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Greenstone, home"><span class="sq"><svg class="i"><use href="#i-leaf"/></svg></span><span><b>GREENSTONE</b><small>Landscaping · Gardening · Cleaning</small></span></a>
+    <nav class="main" aria-label="Main"><a href="#services">Services</a><a href="#sectors">Who we serve</a><a href="#process">How it works</a><a href="#eco">Environment</a><a href="#contact">Contact</a></nav>
+    <a href="#quote" class="btn btn-ink">Request a quote <svg class="i"><use href="#i-arrow"/></svg></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#services">Services <svg class="i"><use href="#i-arrow"/></svg></a><a href="#sectors">Who we serve <svg class="i"><use href="#i-arrow"/></svg></a><a href="#process">How it works <svg class="i"><use href="#i-arrow"/></svg></a><a href="#eco">Environment <svg class="i"><use href="#i-arrow"/></svg></a><a href="#contact">Contact <svg class="i"><use href="#i-arrow"/></svg></a><a href="#quote" style="background:var(--lime)">Request a quote <svg class="i"><use href="#i-arrow"/></svg></a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div>
+        <span class="mono" style="color:var(--muted)">Facilities services · Gaborone · Est. 2016</span>
+        <h1 class="display">We keep<br>Gaborone <span class="hl">clean</span><br>&amp; <span class="hl">green.</span></h1>
+      </div>
+      <div>
+        <p class="lede">Cleaning, gardening, landscaping, pest control and waste removal for offices, homes and industry. One trained team and one contract for your whole site.</p>
+        <div class="hero-meta mono" style="margin-top:22px">
+          <span><svg class="i"><use href="#i-check"/></svg>Once-off or contract</span>
+          <span><svg class="i"><use href="#i-check"/></svg>Vetted, trained staff</span>
+          <span><svg class="i"><use href="#i-check"/></svg>BOBS-compliant products</span>
+        </div>
+      </div>
+    </div>
+    <form class="picker" id="picker" aria-labelledby="pk-h">
+      <span class="mono" style="color:var(--lime-ink)">Free quote · takes 1 minute</span>
+      <h2 class="display" id="pk-h" style="margin-top:10px">What do you need?</h2>
+      <p class="s">Tick everything that applies.</p>
+      <label class="opt"><input type="checkbox" value="Cleaning"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span><b>Cleaning</b><small>Offices, homes, windows, carpets</small></span><span class="num">01</span></label>
+      <label class="opt"><input type="checkbox" value="Gardening & landscaping"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span><b>Gardening &amp; landscaping</b><small>Lawns, design, trees, plants</small></span><span class="num">02</span></label>
+      <label class="opt"><input type="checkbox" value="Pest control"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span><b>Pest control</b><small>Inspections, treatment, fumigation</small></span><span class="num">03</span></label>
+      <label class="opt"><input type="checkbox" value="Clinical waste"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span><b>Clinical waste</b><small>Sanitary bins, hazardous waste</small></span><span class="num">04</span></label>
+      <label class="opt"><input type="checkbox" value="Waste removal"><span class="box"><svg class="i"><use href="#i-check"/></svg></span><span><b>Waste removal</b><small>Commercial and industrial</small></span><span class="num">05</span></label>
+      <button class="btn btn-lime go" type="submit">Continue <svg class="i"><use href="#i-arrow"/></svg></button>
+      <p class="hint" id="pk-hint" aria-live="polite">Or call <a href="tel:+26772544371" style="font-weight:700;color:var(--ink)">72 544 371</a></p>
+    </form>
+  </div>
+  <div class="wrap strip">
+    <figure><img src="assets/lawn.webp" alt="A mown lawn with mature trees on a maintained property" width="1024" height="338" fetchpriority="high"><figcaption class="mono">01 · Grounds maintenance</figcaption></figure>
+    <figure><img src="assets/cleaning.webp" alt="A cleaner mopping an office corridor" width="1400" height="895"><figcaption class="mono">02 · Office cleaning</figcaption></figure>
+    <figure><img src="assets/water-feature.webp" alt="A clay-pot water feature in a landscaped garden" width="900" height="1351" style="object-position:center 60%"><figcaption class="mono">03 · Water features</figcaption></figure>
+  </div>
+  <div class="wrap facts">
+    <div class="fact"><b>2016</b><span>Founded in Gaborone</span></div>
+    <div class="fact"><b>5</b><span>Services, one contract</span></div>
+    <div class="fact"><b>Any size</b><span>From one home to industrial sites</span></div>
+    <div class="fact"><b>1 Call</b><span>One contact for everything</span></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sh rv"><span class="mono">[01] Services</span><h2 class="display">What we<br>take care of</h2><p>Open a service to see exactly what's included. Every one can be booked once-off or as an ongoing contract.</p></div>
+    <div class="acc" id="acc">
+      <details open data-svc="Cleaning"><summary><span class="mono">01</span><h3>Commercial &amp; home cleaning</h3><span class="pm" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+        <div class="body"><span class="mono" style="color:var(--muted)">Cleaning</span><div class="copy"><p>Equipped, trained crews for jobs of any size, so your office or home always looks its best.</p><ul class="list"><li>Office and carpet cleaning</li><li>House cleaning</li><li>Window cleaning</li><li>Car wash and valet</li><li>Once-off deep cleans</li><li>Hygiene and chemical supplies</li></ul><a href="#quote" class="btn btn-out add">Add to my quote <svg class="i"><use href="#i-plus"/></svg></a></div><div class="pic"><img src="assets/cleaning.webp" alt="" loading="lazy"></div></div>
+      </details>
+      <details data-svc="Gardening & landscaping"><summary><span class="mono">02</span><h3>Gardening &amp; landscaping</h3><span class="pm" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+        <div class="body"><span class="mono" style="color:var(--muted)">Gardens</span><div class="copy"><p>From weekly lawn care to a full garden makeover, designed and maintained by one team.</p><ul class="list"><li>Garden design and maintenance</li><li>Lawn care</li><li>Landscaping and tree planting</li><li>Water features and nurseries</li><li>Indoor and office plants</li><li>Topsoil, mulch, seeds and bulbs</li></ul><a href="#quote" class="btn btn-out add">Add to my quote <svg class="i"><use href="#i-plus"/></svg></a></div><div class="pic"><img src="assets/plants.webp" alt="" loading="lazy"></div></div>
+      </details>
+      <details data-svc="Pest control"><summary><span class="mono">03</span><h3>Pest control</h3><span class="pm" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+        <div class="body"><span class="mono" style="color:var(--muted)">Pests</span><div class="copy"><p>Cost-effective, environmentally friendly treatments that get rid of pests and keep them away.</p><ul class="list"><li>Inspections, reports and advice</li><li>Homes and commercial premises</li><li>Pest proofing</li><li>Integrated pest management</li><li>Fumigation</li><li>BOBS-compliant products</li></ul><a href="#quote" class="btn btn-out add">Add to my quote <svg class="i"><use href="#i-plus"/></svg></a></div><div class="pic"><svg class="i"><use href="#i-bug"/></svg></div></div>
+      </details>
+      <details data-svc="Clinical waste"><summary><span class="mono">04</span><h3>Clinical waste collection</h3><span class="pm" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+        <div class="body"><span class="mono" style="color:var(--muted)">Clinical</span><div class="copy"><p>Safe, compliant collection, from small volumes of clinical material to large drummed waste.</p><ul class="list"><li>Sanitary bin collection and disposal</li><li>Supply of clinical equipment</li><li>Chemical and hazardous waste</li><li>Scheduled, repeat collections</li></ul><a href="#quote" class="btn btn-out add">Add to my quote <svg class="i"><use href="#i-plus"/></svg></a></div><div class="pic"><svg class="i"><use href="#i-med"/></svg></div></div>
+      </details>
+      <details data-svc="Waste removal"><summary><span class="mono">05</span><h3>Waste management</h3><span class="pm" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+        <div class="body"><span class="mono" style="color:var(--muted)">Waste</span><div class="copy"><p>Industrial and commercial waste collected by our own fleet and handled through licensed partners.</p><ul class="list"><li>Industrial and commercial collection</li><li>Our own fleet of vehicles</li><li>Sorting and recycling</li><li>Safe, responsible disposal</li></ul><a href="#quote" class="btn btn-out add">Add to my quote <svg class="i"><use href="#i-plus"/></svg></a></div><div class="pic"><svg class="i"><use href="#i-recycle"/></svg></div></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="sectors" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><span class="mono">[02] Who we serve</span><h2 class="display">Spaces we<br>look after</h2></div>
+    <div class="cells rv">
+      <div class="cell"><svg class="i"><use href="#i-building"/></svg><div><h3>Offices</h3><p>Daily cleaning, carpets, windows and office plants.</p></div></div>
+      <div class="cell"><svg class="i"><use href="#i-home"/></svg><div><h3>Homes</h3><p>Gardens, water features and house cleaning.</p></div></div>
+      <div class="cell"><svg class="i"><use href="#i-tree"/></svg><div><h3>Estates &amp; parks</h3><p>Lawns, trees and grounds kept neat all year.</p></div></div>
+      <div class="cell"><svg class="i"><use href="#i-flask"/></svg><div><h3>Labs &amp; clinics</h3><p>Specialised cleaning and clinical waste.</p></div></div>
+      <div class="cell"><svg class="i"><use href="#i-school"/></svg><div><h3>Schools &amp; clubs</h3><p>Education, leisure and private member clubs.</p></div></div>
+      <div class="cell"><svg class="i"><use href="#i-factory"/></svg><div><h3>Industrial</h3><p>Heavy-duty cleaning, fumigation and waste.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="clients" aria-label="Some of our clients">
+  <div class="wrap cl rv"><span class="mono">Trusted by</span><span>Knight Frank</span><span>Engen</span><span>Khumo Property</span><span>Afric Tours</span></div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sh rv"><span class="mono">[03] How it works</span><h2 class="display">Three steps,<br>no surprises</h2></div>
+    <div class="steps rv">
+      <div class="step"><span class="dot">01</span><h3>Tell us the job</h3><p>Use the quote form or WhatsApp us. A few details about the site is enough.</p></div>
+      <div class="step"><span class="dot">02</span><h3>We visit &amp; quote</h3><p>We look at the site and send a clear, written quote before any work starts.</p></div>
+      <div class="step"><span class="dot">03</span><h3>Crews on schedule</h3><p>Trained staff arrive on a fixed schedule, with one contact person for everything.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><img src="assets/treeline.webp" alt="" width="2000" height="240" decoding="async"></div>
+
+<section id="eco">
+  <div class="wrap">
+    <div class="sh rv"><span class="mono">[04] Environment</span><h2 class="display">Good for your site,<br>good for Botswana</h2></div>
+    <div class="eco">
+      <div class="rv">
+        <p class="pull">“Our environment is our collective home. Taking care of it is everyone's job.”</p>
+        <p>Our environmental policy sets targets for water, fuel and waste, and we review them regularly.</p>
+        <figure><img src="assets/plants.webp" alt="Young plants in a freshly mulched bed" loading="lazy"></figure>
+      </div>
+      <ol class="rv">
+        <li><span class="mono">01</span><div><b>Reduce, reuse, recycle</b><p>As little as possible goes to landfill.</p></div></li>
+        <li><span class="mono">02</span><div><b>Approved pest treatments</b><p>Products in line with BOBS and Department of Agricultural Research rules.</p></div></li>
+        <li><span class="mono">03</span><div><b>Less water, less fuel</b><p>We track water, fuel and electricity use and keep cutting it.</p></div></li>
+        <li><span class="mono">04</span><div><b>Responsible suppliers</b><p>We ask our suppliers to follow environmental best practice too.</p></div></li>
+        <li><span class="mono">05</span><div><b>Trained staff</b><p>Every team member is trained to handle waste and resources safely.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <div class="sh"><span class="mono">[05] Free quote</span><h2 class="display">Get your quote</h2><p>Three quick steps. We'll call you back to arrange a site visit.</p></div>
+    <div class="qbox">
+      <aside class="qside" aria-hidden="true">
+        <div class="st on"><i>01</i>Services</div>
+        <div class="st"><i>02</i>Your site</div>
+        <div class="st"><i>03</i>Contact details</div>
+        <div class="contact">Rather talk to someone?<br>Call <a href="tel:+2673117625">311 7625</a> or WhatsApp <a href="https://wa.me/26772544371" target="_blank" rel="noopener">72 544 371</a></div>
+      </aside>
+      <form class="qmain" id="qf" novalidate>
+        <div class="bar"><i id="qbar"></i></div>
+        <div class="pane on">
+          <h3>Which services?</h3><p class="s">Choose one or more.</p>
+          <div class="tiles" id="qsvc">
+            <label><input type="checkbox" name="service" value="Cleaning"><span><svg class="i"><use href="#i-spark"/></svg>Cleaning</span></label>
+            <label><input type="checkbox" name="service" value="Gardening & landscaping"><span><svg class="i"><use href="#i-leaf"/></svg>Gardening &amp; landscaping</span></label>
+            <label><input type="checkbox" name="service" value="Pest control"><span><svg class="i"><use href="#i-bug"/></svg>Pest control</span></label>
+            <label><input type="checkbox" name="service" value="Clinical waste"><span><svg class="i"><use href="#i-med"/></svg>Clinical waste</span></label>
+            <label><input type="checkbox" name="service" value="Waste removal"><span><svg class="i"><use href="#i-recycle"/></svg>Waste removal</span></label>
+          </div>
+          <p class="err" id="e0" aria-live="polite"></p>
+          <div class="nav-q"><span></span><button type="button" class="btn btn-ink" data-next>Next <svg class="i"><use href="#i-arrow"/></svg></button></div>
+        </div>
+        <div class="pane">
+          <h3>About your site</h3><p class="s">So we send the right crew.</p>
+          <div class="fl"><span class="lb" id="l-prop">Type of property</span>
+            <div class="seg2" role="radiogroup" aria-labelledby="l-prop">
+              <label><input type="radio" name="property" value="Home" checked><span>Home</span></label>
+              <label><input type="radio" name="property" value="Office"><span>Office</span></label>
+              <label><input type="radio" name="property" value="Estate / grounds"><span>Estate</span></label>
+              <label><input type="radio" name="property" value="Clinic / lab"><span>Clinic / lab</span></label>
+              <label><input type="radio" name="property" value="School / club"><span>School / club</span></label>
+              <label><input type="radio" name="property" value="Industrial"><span>Industrial</span></label>
+            </div></div>
+          <div class="fl"><span class="lb" id="l-freq">How often?</span>
+            <div class="seg2" role="radiogroup" aria-labelledby="l-freq">
+              <label><input type="radio" name="often" value="Once-off" checked><span>Once-off</span></label>
+              <label><input type="radio" name="often" value="Weekly"><span>Weekly</span></label>
+              <label><input type="radio" name="often" value="Monthly"><span>Monthly</span></label>
+              <label><input type="radio" name="often" value="Ongoing contract"><span>Contract</span></label>
+            </div></div>
+          <div class="fl"><label for="q-area">Area / suburb</label><input id="q-area" name="area" required minlength="2" placeholder="e.g. Phakalane, Block 8, Broadhurst"></div>
+          <p class="err" id="e1" aria-live="polite"></p>
+          <div class="nav-q"><button type="button" class="btn btn-out" data-prev><svg class="i"><use href="#i-back"/></svg> Back</button><button type="button" class="btn btn-ink" data-next>Next <svg class="i"><use href="#i-arrow"/></svg></button></div>
+        </div>
+        <div class="pane">
+          <h3>Where can we reach you?</h3><p class="s">We'll call to arrange a site visit.</p>
+          <div class="g2">
+            <div class="fl"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required minlength="2" placeholder="Your name"></div>
+            <div class="fl"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[+0-9 ()\-]{7,}" placeholder="71 234 567"></div>
+          </div>
+          <div class="fl"><label for="q-notes">Details (optional)</label><textarea id="q-notes" name="notes" placeholder="Size of the site, number of floors, type of pest, preferred start date…"></textarea></div>
+          <p class="err" id="e2" aria-live="polite"></p>
+          <div class="nav-q"><button type="button" class="btn btn-out" data-prev><svg class="i"><use href="#i-back"/></svg> Back</button><button type="submit" class="btn btn-lime">Send request <svg class="i"><use href="#i-arrow"/></svg></button></div>
+        </div>
+        <div class="pane" id="qdone" tabindex="-1"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sh rv"><span class="mono">[06] Contact</span><h2 class="display">Talk to us</h2></div>
+    <div class="ct rv">
+      <a class="c" href="https://wa.me/26772544371" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg><div><span class="mono">WhatsApp &amp; mobile</span><b>+267 72 544 371</b></div></a>
+      <a class="c" href="tel:+2673117625"><svg class="i"><use href="#i-phone"/></svg><div><span class="mono">Office</span><b>311 7625 · 393 4508</b></div></a>
+      <a class="c" href="mailto:enquiries@greenstone.co.bw"><svg class="i"><use href="#i-mail"/></svg><div><span class="mono">Email</span><b>enquiries@<wbr>greenstone.co.bw</b></div></a>
+      <div class="map"><iframe title="Map of Commerce Park, Gaborone" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Commerce+Park+Gaborone&output=embed"></iframe></div>
+    </div>
+    <div class="addr"><b>Plot 63, Unit A1, Commerce Park, Gaborone</b><a class="mono" href="https://www.google.com/maps/search/?api=1&query=Commerce+Park+Gaborone" target="_blank" rel="noopener" style="border-bottom:2px solid var(--lime)">Get directions →</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big-word" aria-hidden="true">Green<span>stone</span></div>
+    <div class="foot"><span>© <span id="yr"></span> Greenstone Landscaping, Gardening &amp; Cleaning Services (Pty) Ltd</span><nav aria-label="Social"><a href="https://www.facebook.com/Landscaping15/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/greenstonebots/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/greenstone-landscaping-gardening-and-cleaning-services/" target="_blank" rel="noopener">LinkedIn</a></nav></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a href="tel:+2673117625"><svg class="i"><use href="#i-phone"/></svg>Call</a><a href="https://wa.me/26772544371" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a><a href="#quote">Free quote <svg class="i"><use href="#i-arrow"/></svg></a></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go=el=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+$('#yr').textContent=new Date().getFullYear();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* mobile drawer + bottom bar */
+const mb=$('#menuBtn'),dr=$('#drawer');
+const setD=o=>{dr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+mb.onclick=()=>setD(!dr.classList.contains('open'));
+$$('#drawer a').forEach(a=>a.addEventListener('click',()=>setD(false)));
+addEventListener('keydown',e=>e.key==='Escape'&&setD(false));
+const bar=$('#mbar'),q=$('#quote');
+addEventListener('scroll',()=>{const r=q.getBoundingClientRect();bar.classList.toggle('show',scrollY>500&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
+
+/* services accordion: one open at a time */
+$$('#acc details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#acc details').forEach(o=>o!==d&&(o.open=false))}));
+
+/* quote stepper */
+const qf=$('#qf'),panes=$$('#qf .pane'),sts=$$('.qside .st'),qbar=$('#qbar');let step=0;
+const tick=v=>{const i=qf.querySelector(`input[name=service][value="${v}"]`);if(i)i.checked=true};
+const show=n=>{step=n;panes.forEach((p,i)=>p.classList.toggle('on',i===n));
+  sts.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('ok',i<n)});
+  qbar.style.width=Math.min(100,(n+1)/3*100)+'%';};
+const valid=n=>{
+  const err=$('#e'+n);err.textContent='';
+  if(n===0&&!qf.querySelector('input[name=service]:checked')){err.textContent='Please choose at least one service.';return false}
+  const bad=[...panes[n].querySelectorAll('input[required]')].find(i=>!i.checkValidity());
+  if(bad){bad.reportValidity();bad.focus();return false}
+  return true;
+};
+qf.addEventListener('click',e=>{
+  if(e.target.closest('[data-next]')&&valid(step)){show(step+1);const f=panes[step].querySelector('input:not([type=radio]),input:checked');f&&f.focus({preventScroll:true})}
+  if(e.target.closest('[data-prev]'))show(step-1);
+});
+$('#qsvc').addEventListener('change',()=>$('#e0').textContent='');
+
+/* hero picker -> step 2 of the quote */
+const hintHTML=$('#pk-hint').innerHTML;
+$('#picker').addEventListener('submit',e=>{
+  e.preventDefault();
+  const picked=$$('#picker input:checked').map(i=>i.value);
+  if(!picked.length){$('#pk-hint').innerHTML='<b style="color:#a3241b">Tick at least one service first.</b>';return}
+  qf.querySelectorAll('input[name=service]').forEach(i=>i.checked=false);picked.forEach(tick);
+  show(1);go(q);
+});
+$('#picker').addEventListener('change',()=>$('#pk-hint').innerHTML=hintHTML);
+/* "Add to my quote" buttons */
+$$('.add').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(step>2){qf.reset();show(0)}tick(a.closest('details').dataset.svc);go(q)}));
+
+/* ---------- where requests go ----------
+   Demo: leave both empty (shows a confirmation only).
+   Live: whatsapp '26772544371' and/or email 'enquiries@greenstone.co.bw'. */
+const CONTACT={whatsapp:'',email:''};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+qf.addEventListener('submit',e=>{
+  e.preventDefault();if(!valid(2))return;
+  const v=Object.fromEntries(new FormData(qf));
+  const svcs=[...qf.querySelectorAll('input[name=service]:checked')].map(i=>i.value);
+  const rows=[['Services',svcs.join(', ')],['Property',v.property],['How often',v.often],['Area',v.area],['Name',v.name],['Phone',v.phone]];if(v.notes)rows.push(['Details',v.notes]);
+  const text='Quote request\n'+rows.map(r=>r.join(': ')).join('\n');
+  let via=null;
+  if(CONTACT.whatsapp){window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`,'_blank','noopener');via='WhatsApp'}
+  else if(CONTACT.email){location.href=`mailto:${CONTACT.email}?subject=${encodeURIComponent('Quote request – '+svcs.join(', '))}&body=${encodeURIComponent(text)}`;via='email'}
+  const d=$('#qdone');
+  d.innerHTML=`<span class="mono" style="color:var(--lime-ink)">Request received</span><h3 style="margin-top:10px">Thanks, ${esc(v.name.trim().split(' ')[0])}. We'll call you.</h3>
+    <dl class="sum">${rows.map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>
+    ${via?'':'<p class="note">Demo version: on the live site this request goes straight to Greenstone by WhatsApp or email.</p>'}
+    <div class="nav-q"><button type="button" class="btn btn-out" id="again">New request</button><a class="btn btn-ink" href="tel:+2673117625">Call the office <svg class="i"><use href="#i-phone"/></svg></a></div>`;
+  show(3);sts.forEach(s=>{s.classList.remove('on');s.classList.add('ok')});qbar.style.width='100%';d.focus();
+  $('#again').onclick=()=>{qf.reset();show(0)};
+});
+})();
+</script>
+</body>
+</html>
